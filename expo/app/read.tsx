@@ -71,7 +71,9 @@ export default function ReadScreen() {
   useEffect(() => {
     if (data.status !== "ready" || !place.focus || state.layout !== "verses") return;
     const index = data.verses.findIndex((v) => v.verse === place.focus);
-    if (index > 0) setTimeout(() => list.current?.scrollToIndex({ index, viewPosition: 0.2, animated: false }), 60);
+    if (index <= 0) return;
+    const timer = setTimeout(() => list.current?.scrollToIndex({ index, viewPosition: 0.2, animated: false }), 250);
+    return () => clearTimeout(timer);
   }, [data, place.focus, state.layout]);
 
   const go = useCallback(
@@ -348,7 +350,10 @@ export default function ReadScreen() {
           onScroll={onScroll}
           scrollEventThrottle={64}
           initialNumToRender={30}
-          onScrollToIndexFailed={({ index, averageItemLength }) => list.current?.scrollToOffset({ offset: index * averageItemLength, animated: false })}
+          onScrollToIndexFailed={({ index }) => {
+            // Rows not measured yet: try once more when they are.
+            setTimeout(() => list.current?.scrollToIndex({ index, viewPosition: 0.2, animated: false }), 300);
+          }}
           contentContainerStyle={{ paddingBottom: insets.bottom + 32 + (selected.length ? barHeight : 0) }}
           ListHeaderComponent={
             <View>

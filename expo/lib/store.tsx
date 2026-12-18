@@ -1,5 +1,5 @@
 import AsyncStorage from "@react-native-async-storage/async-storage";
-import { createContext, type ReactNode, useCallback, useContext, useEffect, useMemo, useRef, useState } from "react";
+import { createContext, type ReactNode, useCallback, useContext, useEffect, useMemo, useState } from "react";
 
 import { chapterKey, type Version } from "./bible";
 import type { PageTheme } from "./theme";
@@ -69,7 +69,6 @@ const Ctx = createContext<Store | null>(null);
 export function BibleStoreProvider({ children }: { children: ReactNode }) {
   const [state, setState] = useState(defaults);
   const [ready, setReady] = useState(false);
-  const timer = useRef<ReturnType<typeof setTimeout> | null>(null);
 
   useEffect(() => {
     AsyncStorage.getItem(KEY)
@@ -82,10 +81,8 @@ export function BibleStoreProvider({ children }: { children: ReactNode }) {
 
   useEffect(() => {
     if (!ready) return;
-    if (timer.current) clearTimeout(timer.current);
-    timer.current = setTimeout(() => {
-      AsyncStorage.setItem(KEY, JSON.stringify(state)).catch(() => {});
-    }, 250);
+    // Written at once: a change made just before the app is closed is still there next time.
+    AsyncStorage.setItem(KEY, JSON.stringify(state)).catch(() => {});
   }, [state, ready]);
 
   const update = useCallback<Store["update"]>((change) => {

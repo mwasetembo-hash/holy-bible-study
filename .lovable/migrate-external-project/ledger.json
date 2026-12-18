@@ -3,15 +3,15 @@
     "capability": "Application code and navigation",
     "source": "GitHub TanStack Quran reader with an existing partial Bible reader",
     "outcome": "Rebuild as an Expo Android Bible app while preserving complete scripture reading, search, annotations and reading progress",
-    "status": "in_progress",
-    "next_action": "Scaffold the phone app and migrate the Bible experience"
+    "status": "verified",
+    "next_action": "None for the reading engine; Quick view checks passed"
   },
   {
     "capability": "Scripture records",
     "source": "Bundled WEB and ASV files: 66 books and 1,189 chapters per translation",
     "outcome": "Preserve and verify the bundled scripture records in the Android app",
-    "status": "in_progress",
-    "next_action": "Validate all book, chapter and verse counts against the source manifest"
+    "status": "verified",
+    "next_action": "None: 66 books and 1,189 chapters per translation validated; WEB 31,103 verses"
   },
   {
     "capability": "Database schema",
@@ -46,7 +46,7 @@
     "source": "Lovable AI Gateway functions in the source",
     "outcome": "Provide a scripture-focused Bible assistant with clear commentary labeling",
     "status": "pending",
-    "next_action": "Connect through the supported native backend pattern"
+    "next_action": "Phase 3, after the backend exists"
   },
   {
     "capability": "Uploaded files and external storage",
@@ -74,6 +74,6 @@
     "source": "GitHub web project",
     "outcome": "Create a separate Android experience under the HOLY BIBLE identity",
     "status": "in_progress",
-    "next_action": "Verify the Quick preview; store signing and store publication remain separate release steps"
+    "next_action": "Store listing and signed bundle wait on the Google Play developer account"
   }
 ]

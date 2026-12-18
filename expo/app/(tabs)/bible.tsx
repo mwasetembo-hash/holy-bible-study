@@ -27,7 +27,7 @@ export default function BibleScreen() {
         <Pressable
           accessibilityRole="button"
           accessibilityState={{ expanded }}
-          accessibilityLabel={`${item.name}, ${item.chapterCount} chapters`}
+          accessibilityLabel={`${item.name}, ${item.chapterCount} ${item.chapterCount === 1 ? "chapter" : "chapters"}`}
           onPress={() => setOpen(expanded ? null : item.number)}
           className="min-h-[56px] flex-row items-center gap-item border-b-hairline border-border active:opacity-60"
         >
