@@ -35,7 +35,8 @@
       "adaptiveIcon": {
         "foregroundImage": "./assets/icon.png",
         "backgroundColor": "#0E1F3D"
-      }
+      },
+      "versionCode": 2
     },
     "splash": {
       "backgroundColor": "#0E1F3D",
