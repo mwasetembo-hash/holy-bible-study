@@ -13,36 +13,38 @@ export const hairline = StyleSheet.hairlineWidth;
 // Hex mirror of the RGB channels in global.css — change a token in both places.
 export const palette = {
   light: {
-    background: "#f2f2f7",
-    foreground: "#000000",
+    background: "#f6f7fa",
+    foreground: "#0e1b33",
     card: "#ffffff",
-    cardForeground: "#000000",
-    primary: "#0040dd",
+    cardForeground: "#0e1b33",
+    primary: "#14306b",
     primaryForeground: "#ffffff",
-    secondary: "#e5e5ea",
-    secondaryForeground: "#000000",
-    muted: "#e5e5ea",
-    mutedForeground: "#5c5c61",
-    destructive: "#d70015",
+    secondary: "#e8ebf2",
+    secondaryForeground: "#0e1b33",
+    muted: "#e8ebf2",
+    mutedForeground: "#566075",
+    destructive: "#be1e2d",
     destructiveForeground: "#ffffff",
-    border: "#e7e7e8",
-    input: "#e5e5ea",
+    border: "#e1e4ec",
+    input: "#e8ebf2",
+    accent: "#946812",
   },
   dark: {
-    background: "#000000",
-    foreground: "#ffffff",
-    card: "#1c1c1e",
-    cardForeground: "#ffffff",
-    primary: "#409cff",
-    primaryForeground: "#000000",
-    secondary: "#2c2c2e",
-    secondaryForeground: "#ffffff",
-    muted: "#2c2c2e",
-    mutedForeground: "#98989d",
-    destructive: "#ff453a",
-    destructiveForeground: "#000000",
-    border: "#38383a",
-    input: "#2c2c2e",
+    background: "#091226",
+    foreground: "#f0f2f7",
+    card: "#121f3d",
+    cardForeground: "#f0f2f7",
+    primary: "#e0bc6a",
+    primaryForeground: "#091226",
+    secondary: "#1b2b4f",
+    secondaryForeground: "#f0f2f7",
+    muted: "#1b2b4f",
+    mutedForeground: "#a0abc4",
+    destructive: "#ff6b6b",
+    destructiveForeground: "#091226",
+    border: "#223258",
+    input: "#1b2b4f",
+    accent: "#e0bc6a",
   },
 } as const;
 
@@ -88,3 +90,19 @@ export const navigationThemes: Record<ColorScheme, Theme> = {
   light: navigationTheme("light", DefaultTheme),
   dark: navigationTheme("dark", DarkTheme),
 };
+
+// The faces: Crimson Pro for scripture and titles (a text serif cut for long reading), the system face for controls.
+export const fonts = {
+  serif: "CrimsonPro_400Regular",
+  serifItalic: "CrimsonPro_400Regular_Italic",
+  serifMedium: "CrimsonPro_500Medium",
+  serifBold: "CrimsonPro_600SemiBold",
+} as const;
+
+// The reader's own pages, independent of the phone's appearance.
+export const pages = {
+  light: { ground: "#ffffff", ink: "#16203a", quiet: "#566075", gold: "#946812", mark: "#fbe9b0", select: "#dfe6f6", line: "#e1e4ec" },
+  sepia: { ground: "#f4ecd8", ink: "#3b2f20", quiet: "#6f5e48", gold: "#8a5a12", mark: "#ecd592", select: "#e3d6b4", line: "#e2d6ba" },
+  dark: { ground: "#091226", ink: "#e6e9f1", quiet: "#a0abc4", gold: "#e0bc6a", mark: "#5c4a1c", select: "#1f3566", line: "#223258" },
+} as const;
+export type PageTheme = keyof typeof pages;

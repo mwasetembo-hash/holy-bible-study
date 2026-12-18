@@ -1,6 +1,7 @@
 // Gesture handler must load before navigation modules (Expo Router requirement).
 import { GestureHandlerRootView } from "react-native-gesture-handler";
 import "../global.css";
+import { CrimsonPro_400Regular, CrimsonPro_400Regular_Italic, CrimsonPro_500Medium, CrimsonPro_600SemiBold, useFonts } from "@expo-google-fonts/crimson-pro";
 import Constants from "expo-constants";
 import { Stack, ThemeProvider } from "expo-router";
 import { StatusBar } from "expo-status-bar";
@@ -19,6 +20,8 @@ import { ExpandHost } from "../components/ui/ExpandCard";
 import { ReduceMotionSync, useEntranceReady } from "../lib/motion";
 import { navigationThemes, useAppColorScheme } from "../lib/theme";
 import { ToastHost } from "../components/ui/Toast";
+import { AudioProvider } from "../lib/audio";
+import { BibleStoreProvider } from "../lib/store";
 
 // Only Quick view has a document; the phone's type check has no DOM types.
 declare const document: {
@@ -57,6 +60,7 @@ export const unstable_settings = {
 export default function RootLayout() {
   const scheme = useAppColorScheme();
   const entranceReady = useEntranceReady();
+  const [fontsLoaded] = useFonts({ CrimsonPro_400Regular, CrimsonPro_400Regular_Italic, CrimsonPro_500Medium, CrimsonPro_600SemiBold });
 
   useLayoutEffect(() => {
     // Native applies app.json's userInterfaceStyle itself; on web nothing reads it, so seed NativeWind's store.
@@ -71,7 +75,7 @@ export default function RootLayout() {
   }, [scheme]);
 
   // A few milliseconds on Android and web, while storage answers which screens have had their entrance.
-  if (!entranceReady) return null;
+  if (!entranceReady || !fontsLoaded) return null;
 
   return (
     // Native gesture components need this root, and Expo Router does not provide it.
@@ -85,14 +89,19 @@ export default function RootLayout() {
                 <ReduceMotionSync />
                 <OSBridge />
                 <StatusBar style="auto" />
-                <ExpandHost>
-                  <Stack
-                    screenOptions={{
-                      headerShown: false,
-                      ...platformStackOptions,
-                    }}
-                  />
-                </ExpandHost>
+                <BibleStoreProvider>
+                  <AudioProvider>
+                    <ExpandHost>
+                      <Stack
+                        screenOptions={{
+                          headerShown: false,
+                          headerBackButtonDisplayMode: "minimal",
+                          ...platformStackOptions,
+                        }}
+                      />
+                    </ExpandHost>
+                  </AudioProvider>
+                </BibleStoreProvider>
                 <ToastHost />
               </ThemeProvider>
             </LovableSimulatorGuard>

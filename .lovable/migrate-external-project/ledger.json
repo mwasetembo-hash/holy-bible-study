@@ -1,0 +1,79 @@
+[
+  {
+    "capability": "Application code and navigation",
+    "source": "GitHub TanStack Quran reader with an existing partial Bible reader",
+    "outcome": "Rebuild as an Expo Android Bible app while preserving complete scripture reading, search, annotations and reading progress",
+    "status": "in_progress",
+    "next_action": "Scaffold the phone app and migrate the Bible experience"
+  },
+  {
+    "capability": "Scripture records",
+    "source": "Bundled WEB and ASV files: 66 books and 1,189 chapters per translation",
+    "outcome": "Preserve and verify the bundled scripture records in the Android app",
+    "status": "in_progress",
+    "next_action": "Validate all book, chapter and verse counts against the source manifest"
+  },
+  {
+    "capability": "Database schema",
+    "source": "Drizzle migration for profiles and bible_annotations",
+    "outcome": "Recreate personal study data with owner-only access when cloud sync is enabled",
+    "status": "pending",
+    "next_action": "Confirm profile storage choice and enable the backend in the required order"
+  },
+  {
+    "capability": "Existing application records",
+    "source": "No database record export in the repository",
+    "outcome": "No existing user records imported",
+    "status": "pending",
+    "next_action": "Request filtered CSV or JSON exports after preview if existing records exist"
+  },
+  {
+    "capability": "Authentication identities",
+    "source": "Supabase authentication integration without a user export",
+    "outcome": "Use Lovable Cloud authentication for new accounts; existing identities remain unimported",
+    "status": "pending",
+    "next_action": "Implement email authentication after profile confirmation; request existing user exports if needed"
+  },
+  {
+    "capability": "Authorization",
+    "source": "Owner-only profile and annotation policies",
+    "outcome": "Preserve owner-only access and add explicit administrator roles if administration is enabled",
+    "status": "pending",
+    "next_action": "Apply and test access policies with the backend schema"
+  },
+  {
+    "capability": "AI study companion",
+    "source": "Lovable AI Gateway functions in the source",
+    "outcome": "Provide a scripture-focused Bible assistant with clear commentary labeling",
+    "status": "pending",
+    "next_action": "Connect through the supported native backend pattern"
+  },
+  {
+    "capability": "Uploaded files and external storage",
+    "source": "No uploaded media storage detected",
+    "outcome": "Nothing to migrate",
+    "status": "not_applicable",
+    "next_action": "None"
+  },
+  {
+    "capability": "Payments, email, public endpoints, callbacks, webhooks and schedules",
+    "source": "No production implementation confirmed in the inspected source",
+    "outcome": "Nothing to migrate",
+    "status": "not_applicable",
+    "next_action": "None"
+  },
+  {
+    "capability": "Secrets",
+    "source": "Environment files excluded; no required variable names detected",
+    "outcome": "No source secrets copied or requested",
+    "status": "not_applicable",
+    "next_action": "Use platform-managed integrations only"
+  },
+  {
+    "capability": "Cutover and distribution",
+    "source": "GitHub web project",
+    "outcome": "Create a separate Android experience under the HOLY BIBLE identity",
+    "status": "in_progress",
+    "next_action": "Verify the Quick preview; store signing and store publication remain separate release steps"
+  }
+]

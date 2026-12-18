@@ -1,13 +1,17 @@
 {
   "expo": {
-    "name": "Untitled",
+    "name": "HOLY BIBLE",
     "slug": "p1c708129a5fc449db598f402fc4f4c7c",
     "version": "1.0.0",
     "orientation": "portrait",
     "icon": "./assets/icon.png",
     "userInterfaceStyle": "automatic",
     "scheme": "p1c708129a5fc449db598f402fc4f4c7c",
-    "platforms": ["ios", "android", "web"],
+    "platforms": [
+      "ios",
+      "android",
+      "web"
+    ],
     "ios": {
       "supportsTablet": false,
       "requireFullScreen": true,
@@ -27,7 +31,16 @@
       "expo-font"
     ],
     "android": {
-      "package": "app.p1c708129a5fc449db598f402fc4f4c7c"
+      "package": "app.p1c708129a5fc449db598f402fc4f4c7c",
+      "adaptiveIcon": {
+        "foregroundImage": "./assets/icon.png",
+        "backgroundColor": "#0E1F3D"
+      }
+    },
+    "splash": {
+      "backgroundColor": "#0E1F3D",
+      "image": "./assets/icon.png",
+      "resizeMode": "contain"
     }
   }
 }
