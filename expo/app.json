@@ -28,7 +28,8 @@
       "expo-status-bar",
       "expo-web-browser",
       "expo-image",
-      "expo-font"
+      "expo-font",
+      "react-native-google-mobile-ads"
     ],
     "android": {
       "package": "app.p1c708129a5fc449db598f402fc4f4c7c",
