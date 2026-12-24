@@ -8,3 +8,4 @@
 - [ ] KJV and other languages: each waits on confirmed distribution rights
 - [ ] Recorded audio Bible: waits on a licensed recording
 - [ ] Store release (listing, screenshots, signed bundle): waits on the user's Google Play developer account
+- [ ] AdMob: banner ads wired with the user's App ID; real banner ad unit ID still needed (test banner until then); placement choice pending

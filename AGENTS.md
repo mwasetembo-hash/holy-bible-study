@@ -6,3 +6,4 @@
 - Content files (`expo/lib/content.ts`) hold references only; prayers and reflections are app-written and labelled as not scripture wherever shown.
 - Reader state lives in `expo/lib/store.tsx` (AsyncStorage, written on every change). Cloud sync must merge into this shape rather than replace it.
 - New native modules load through `expo/lib/native.ts` behind an availability check.
+- Ads are Google AdMob, Android only, loaded through `expo/lib/ads.ts`; no ad is requested before the consent step in `startAds()` finishes, and ads are rated G. Why: store policy and a Bible audience.

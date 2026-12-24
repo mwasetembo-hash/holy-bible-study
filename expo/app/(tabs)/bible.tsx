@@ -1,3 +1,4 @@
+import { AdBanner } from "@/components/bible/AdBanner";
 import { useMemo, useState } from "react";
 import { FlatList, Pressable, Text, View } from "react-native";
 
@@ -74,6 +75,7 @@ export default function BibleScreen() {
   };
 
   return (
+    <View className="flex-1 bg-background">
     <FlatList
       className="flex-1 bg-background"
       data={list}
@@ -100,5 +102,7 @@ export default function BibleScreen() {
         </View>
       }
     />
+      <AdBanner />
+    </View>
   );
 }

@@ -29,7 +29,14 @@
       "expo-web-browser",
       "expo-image",
       "expo-font",
-      "react-native-google-mobile-ads"
+      [
+        "react-native-google-mobile-ads",
+        {
+          "androidAppId": "ca-app-pub-5677907919465903~1894725774",
+          "iosAppId": "ca-app-pub-3940256099942544~1458002511",
+          "delayAppMeasurementInit": true
+        }
+      ]
     ],
     "android": {
       "package": "app.p1c708129a5fc449db598f402fc4f4c7c",

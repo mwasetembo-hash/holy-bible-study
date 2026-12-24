@@ -5,6 +5,7 @@ import { ScrollView, Text, View } from "react-native";
 import { Group, Icon, Row, ScreenTitle, SectionTitle, useTabInsets } from "@/components/bible/Parts";
 import { DateField, Meter, SegmentedControl, Toggle } from "@/components/native";
 import { NotificationPrimer } from "@/components/os/NotificationPrimer";
+import { showAdPrivacyOptions, useAdPrivacyOptions } from "@/lib/ads";
 import { books, TOTAL_CHAPTERS, type Version, versions } from "@/lib/bible";
 import { useNotificationPermission } from "@/lib/os/notifications";
 import { reminders } from "@/lib/reminders";
@@ -17,6 +18,7 @@ export default function ProfileScreen() {
   const pad = useTabInsets();
   const permission = useNotificationPermission();
   const [asking, setAsking] = useState(false);
+  const adPrivacy = useAdPrivacyOptions();
 
   const marks = Object.values(state.annotations);
   const count = (pick: "bookmark" | "highlight" | "note") => marks.filter((a) => a[pick]).length;
@@ -100,6 +102,7 @@ export default function ProfileScreen() {
 
       <SectionTitle>About</SectionTitle>
       <Group>
+        {adPrivacy ? <Row title="Ad privacy choices" detail="Change what you agreed to for ads" onPress={() => void showAdPrivacyOptions()} /> : null}
         <Row last title="Sources, permissions and privacy" detail="MWASE DIGITAL SOLUTIONS" onPress={() => router.push("/about")} />
       </Group>
     </ScrollView>

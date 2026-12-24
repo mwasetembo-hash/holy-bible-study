@@ -1,3 +1,4 @@
+import { AdBanner } from "@/components/bible/AdBanner";
 import { Image } from "expo-image";
 import { LinearGradient } from "expo-linear-gradient";
 import { router, useIsFocused } from "expo-router";
@@ -53,6 +54,7 @@ export default function HomeScreen() {
   const morning = hour < 15;
 
   return (
+    <View className="flex-1 bg-background">
     <ScrollView className="flex-1 bg-background" contentContainerStyle={{ paddingBottom: pad.bottom }}>
       {focused ? <StatusBar style="light" /> : null}
       <View style={{ minHeight: 470 }}>
@@ -213,5 +215,7 @@ export default function HomeScreen() {
         </Text>
       )}
     </ScrollView>
+      <AdBanner />
+    </View>
   );
 }

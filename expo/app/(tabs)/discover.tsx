@@ -1,3 +1,4 @@
+import { AdBanner } from "@/components/bible/AdBanner";
 import { router } from "expo-router";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { FlatList, KeyboardAvoidingView, Platform, Pressable, Text, View } from "react-native";
@@ -203,6 +204,7 @@ export default function DiscoverScreen() {
           </Pressable>
         )}
       />
+      <AdBanner />
     </KeyboardAvoidingView>
   );
 }

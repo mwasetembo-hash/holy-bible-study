@@ -1,3 +1,4 @@
+import { AdBanner } from "@/components/bible/AdBanner";
 import { Pressable, ScrollView, Text, View } from "react-native";
 
 import { Group, Icon, openRef, ScreenTitle, useTabInsets } from "@/components/bible/Parts";
@@ -21,6 +22,7 @@ export default function AudioScreen() {
   const rate = RATES.find((r) => Number(r) === state.audioRate) ?? "1";
 
   return (
+    <View className="flex-1 bg-background">
     <ScrollView className="flex-1 bg-background" contentContainerStyle={{ paddingTop: pad.top, paddingBottom: pad.bottom }}>
       <ScreenTitle detail="Read aloud by your phone's own voice">Audio</ScreenTitle>
 
@@ -97,5 +99,7 @@ export default function AudioScreen() {
         <Text className="text-[17px] font-medium text-foreground">Follow along in {reference(book, chapter)}</Text>
       </Pressable>
     </ScrollView>
+      <AdBanner />
+    </View>
   );
 }

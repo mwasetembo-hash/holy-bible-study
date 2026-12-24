@@ -27,7 +27,11 @@ const sections: { title: string; body: string }[] = [
   },
   {
     title: "Your privacy",
-    body: "Bookmarks, highlights, notes, prayers and reading progress are stored on this phone only. Nothing is collected or sent anywhere in this version.",
+    body: "Bookmarks, highlights, notes, prayers and reading progress are stored on this phone only and are never sent anywhere.",
+  },
+  {
+    title: "Advertising",
+    body: "On Android the app shows Google AdMob banner ads on the Home, Bible, Discover and Audio screens, never on a chapter you are reading or in your prayers and notes. To show ads, Google collects your phone's advertising ID, approximate location from your IP address, and how you interact with ads. Where the law requires it, you are asked for consent first and can change your choice under Profile. Google's policy: policies.google.com/technologies/ads.",
   },
 ];
 
